@@ -582,7 +582,7 @@ func NewAtlas(spriteW, spriteH int) Atlas {
 }
 
 // Create a reference to a sprite within the atlas using its 1-indexed ID.
-func (a *Atlas) Sprite(id uint16) SubImage {
+func (a Atlas) Sprite(id uint16) SubImage {
 	size := a.SpriteSize
 	perRow := a.Image.Width() / size.W
 	id--

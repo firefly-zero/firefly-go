@@ -2,25 +2,23 @@ package main
 
 import "github.com/firefly-zero/firefly-go/firefly"
 
+const (
+	knightID = 1
+	wallID   = 3
+	catID    = 4
+	keyID    = 5
+	doorID   = 7
+)
+
 func init() {
 	firefly.Boot = boot
 	firefly.Render = render
 }
 
-var (
-	atlas = firefly.NewAtlas(16, 16)
-
-	knight = atlas.Sprite(0, 0)
-	wall   = atlas.Sprite(2, 0)
-	cat    = atlas.Sprite(3, 0)
-	key    = atlas.Sprite(4, 0)
-	door   = atlas.Sprite(0, 1)
-)
-
-var frame = 0
+var atlas = firefly.NewAtlas(16, 16)
 
 func boot() {
-	atlas.Load("atlas")
+	atlas.Image = firefly.LoadImage("atlas", nil)
 }
 
 func render() {
@@ -28,6 +26,12 @@ func render() {
 
 	w := 16
 	h := 16
+
+	knight := atlas.Sprite(knightID)
+	wall := atlas.Sprite(wallID)
+	cat := atlas.Sprite(catID)
+	key := atlas.Sprite(keyID)
+	door := atlas.Sprite(doorID)
 
 	// top wall
 	wall.Draw(firefly.P(2*w, 2*h))

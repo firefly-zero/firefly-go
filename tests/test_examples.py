@@ -18,6 +18,6 @@ def test_example(app_root: Path, tmp_path: Path) -> None:
     raw_meta = (app_root / "firefly.toml").read_text()
     meta = tomllib.loads(raw_meta)
     app_id = meta["author_id"] + "." + meta["app_id"]
-    app = App(app_id, vfs_path=tmp_path)
+    app = App(app_id, vfs=tmp_path)
     app.start()
     app.update()
