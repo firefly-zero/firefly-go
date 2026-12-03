@@ -10,6 +10,12 @@ func clearScreen(c int32)
 //go:wasmimport graphics set_color
 func setColor(c, r, g, b int32)
 
+//go:wasmimport graphics replace_color
+func replaceColor(cOld, cNew int32)
+
+//go:wasmimport graphics swap_color
+func swapColors(c1, c2 int32)
+
 //go:wasmimport graphics flip_x
 func flipX()
 

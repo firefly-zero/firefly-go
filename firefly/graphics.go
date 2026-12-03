@@ -626,6 +626,22 @@ func SetPalette(colors [16]RGB) {
 	}
 }
 
+// Replace a color on the screen/canvas with another color.
+//
+// Only affects pixels currently present on the screen.
+// Does not affect future drawing operations or the color palette.
+func ReplaceColor(cOld, cNew Color) {
+	replaceColor(int32(cOld), int32(cNew))
+}
+
+// Swap two colors on the screen/canvas.
+//
+// Only affects pixels currently present on the screen.
+// Does not affect future drawing operations or the color palette.
+func SwapColors(c1, c2 Color) {
+	swapColors(int32(c1), int32(c2))
+}
+
 // Draw a single point (1 pixel if scaling is 1).
 func DrawPoint(p Point, c Color) {
 	drawPoint(int32(p.X), int32(p.Y), int32(c))
