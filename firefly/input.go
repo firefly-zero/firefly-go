@@ -205,22 +205,22 @@ func (p DPad8) Held(old DPad8) DPad8 {
 type Buttons struct {
 	// South. The bottom button, like A on the X-Box controller.
 	//
-	// Typically used for confirmation, main action, jump, etc.
+	// Typically used for jump, crawl.
 	S bool
 
 	// East. The right button, like B on the X-Box controller.
 	//
-	// Typically used for cancellation, going to previous screen, etc.
+	// Typically used for attack, accept, ok, select, interact, next list item.
 	E bool
 
 	// West. The left button, like X on the X-Box controller.
 	//
-	// Typically used for attack.
+	// Typically used for cancel, back, exit, previous list item.
 	W bool
 
 	// North. The top button, like Y on the X-Box controller.
 	//
-	// Typically used for a secondary action, like charged attack.
+	// Typically used for alt attack, open inventory, open map, open in-game menu.
 	N bool
 }
 
